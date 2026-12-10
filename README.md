@@ -2,7 +2,7 @@
 
 ### High School Admission & Student Allocation Platform
 
-\<p align="center">   A digital platform designed to simplify and modernize the Romanian high school admission process. \</p>
+  A digital platform designed to simplify and modernize the Romanian high school admission process. 
 
 ---
 
