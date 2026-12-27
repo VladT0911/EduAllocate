@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Modules\IdentityAccess\IdentityAccess.csproj" />
+    <ProjectReference Include="..\Modules\StudentManagement\StudentManagement.csproj" />
+    <ProjectReference Include="..\Modules\AdmissionConfiguration\AdmissionConfiguration.csproj" />
+    <ProjectReference Include="..\Modules\ParentPortal\ParentPortal.csproj" />
+    <ProjectReference Include="..\Modules\AdmissionAllocation\AdmissionAllocation.csproj" />
+    <ProjectReference Include="..\Modules\ClassManagement\ClassManagement.csproj" />
+    <ProjectReference Include="..\Modules\NotificationResults\NotificationResults.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" />
+  </ItemGroup>
+
+</Project>
