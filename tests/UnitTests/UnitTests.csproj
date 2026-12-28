@@ -20,6 +20,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Modules\AdmissionAllocation\AdmissionAllocation.csproj" />
+    <ProjectReference Include="..\..\src\Modules\StudentManagement\StudentManagement.csproj" />
+    <ProjectReference Include="..\..\src\Modules\AdmissionConfiguration\AdmissionConfiguration.csproj" />
   </ItemGroup>
 
 </Project>
