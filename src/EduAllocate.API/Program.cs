@@ -1,23 +1,27 @@
+using EduAllocate.Shared.Infrastructure;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+// Spune aplicației că folosim SQLite și unde e fișierul
+builder.Services.AddEduAllocateData(
+    builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("Lipsește DefaultConnection."));
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Creează tabelele și adaugă datele de test
+app.InitializeDatabase();
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwaggerUI(o => o.SwaggerEndpoint("/openapi/v1.json", "EduAllocate"));
 }
 
 app.UseHttpsRedirection();
-
 app.UseAuthorization();
-
 app.MapControllers();
-
 app.Run();
