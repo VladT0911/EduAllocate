@@ -1,0 +1,29 @@
+.period-page { max-width: 920px; margin: 0 auto; padding: 40px 16px; color: #12343b; }
+.period-page h1 { margin: 0 0 24px; }
+.period-card {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  column-gap: 200px; row-gap:20px; padding: 24px; background: #fff; border-radius: 60px;
+}
+.date-field { display: grid; gap: 8px; align-content: start; font-weight: 700; }
+.date-popup { display: grid; gap: 12px; justify-items: start; font-weight: 400; }
+.date-time input { font: inherit; margin-left: 8px; }
+.period-card .date-trigger {
+  justify-self: stretch; text-align: left; font: inherit; padding: 12px 14px;
+  border: 2px solid #d5f5ec; border-radius: 14px; background: #eafaf5; color: inherit;
+}
+.date-popup .day-period { background: #c5f3df; color: #10ca19; }
+.date-popup .day-deadline { background: #c5f3df; color: #c30017; }
+.period-card p, .period-card button[type="submit"] { grid-column: 1 / -1; margin: 0; }
+.period-error { color: #a03d20; }
+.period-success { color: #0b7d75; }
+.period-card button[type="submit"] {
+  justify-self: end; font: inherit; font-weight: 700; padding: 12px 24px;
+  border: 0; border-radius: 999px; background: #0b7d75; color: #fff; cursor: pointer;
+}
+.period-card button:disabled { opacity: .5; cursor: not-allowed; }
+.period-card :focus-visible { outline: 3px solid #ff9d76; outline-offset: 2px; }
+.period-card p.period-error,
+.period-card p.period-success {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
