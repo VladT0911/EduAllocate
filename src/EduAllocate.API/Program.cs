@@ -2,6 +2,7 @@ using EduAllocate.API.Data;
 using EduAllocate.API.Endpoints;
 using EduAllocate.Modules.StudentManagement.Domain.Workflows;
 using EduAllocate.Modules.AdmissionConfiguration.Domain;
+using EduAllocate.Modules.AdmissionConfiguration.Domain.Workflows;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +11,9 @@ builder.Services.AddEduAllocateData(
     ?? throw new InvalidOperationException("Missing DefaultConnection in appsettings.json or user-secrets."));
 builder.Services.AddScoped<SaveStudentWorkflow>();
 builder.Services.AddScoped<SetPreferencePeriodWorkflow>();
+builder.Services.AddScoped<HighSchoolWorkflow>();
+builder.Services.AddScoped<SpecializationWorkflow>();
+builder.Services.AddScoped<SchoolClassWorkflow>();
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 
@@ -27,4 +31,7 @@ if (app.Environment.IsDevelopment())
 }
 app.MapStudents();
 app.MapPreferencePeriod();
+app.MapHighSchools();
+app.MapSpecializations();
+app.MapSchoolClasses();
 app.Run();
