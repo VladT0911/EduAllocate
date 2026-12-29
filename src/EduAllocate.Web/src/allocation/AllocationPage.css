@@ -1,0 +1,4 @@
+.allocation-page { max-width: 920px; margin: 0 auto; padding: 40px 16px; display: grid; gap: 16px; }
+.allocation-table { overflow-x: auto; padding: 16px; border-radius: 24px; background: var(--surface); }
+.allocation-table table { width: 100%; border-collapse: collapse; }
+.allocation-table th, .allocation-table td { padding: 10px 12px; text-align: left; border-bottom: 2px solid var(--line); }

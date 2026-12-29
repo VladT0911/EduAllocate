@@ -1,6 +1,7 @@
 import PreferencePeriodPage from './preference-period/PreferencePeriodPage'
 import StudentsPage from './students/StudentsPage'
 import PreferencesPage from './preferences/PreferencesPage'
+import AllocationPage from './allocation/AllocationPage'
 
 function App() {
   return (
@@ -9,6 +10,7 @@ function App() {
       <PreferencePeriodPage />
       <StudentsPage />
       <PreferencesPage />
+      <AllocationPage />
     </>
   )
 }

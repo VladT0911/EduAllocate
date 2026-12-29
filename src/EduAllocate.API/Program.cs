@@ -14,6 +14,8 @@ builder.Services.AddScoped<SetPreferencePeriodWorkflow>();
 builder.Services.AddScoped<HighSchoolWorkflow>();
 builder.Services.AddScoped<SpecializationWorkflow>();
 builder.Services.AddScoped<SchoolClassWorkflow>();
+builder.Services.AddScoped<AllocationRunner>();
+builder.Services.AddHostedService<AllocationBackgroundService>();
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 builder.Services.AddScoped<SavePreferencesWorkflow>();
@@ -33,6 +35,7 @@ if (app.Environment.IsDevelopment())
 app.MapStudents();
 app.MapPreferencePeriod();
 app.MapPreferences();
+app.MapAllocation();
 app.MapHighSchools();
 app.MapSpecializations();
 app.MapSchoolClasses();
