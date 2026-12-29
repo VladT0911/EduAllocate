@@ -75,8 +75,7 @@ export default function PreferencePeriodPage() {
       } else {
         // backend-ul poate trimite ProblemDetails sau { message }
         const body = await res.json().catch(() => null);
-        setError(body?.detail ?? body?.message ?? "Perioada nu a putut fi salvată.");
-      }
+ setError(body?.errors?.period?.[0] ?? body?.detail ?? 'Perioada nu a putut fi salvată.')     }
     } catch {
       setError("Serverul nu răspunde. Încearcă din nou.");
     } finally {
