@@ -4,6 +4,8 @@ using Microsoft.EntityFrameworkCore;
 using EduAllocate.API.Data.Queries;
 using EduAllocate.Modules.AdmissionConfiguration.Domain;
 using EduAllocate.Modules.ParentPortal.Domain;
+using EduAllocate.Modules.AdmissionConfiguration.Domain.Repositories;
+
 namespace EduAllocate.API.Data;
 
 
@@ -16,6 +18,8 @@ public static class DataRegistration
         services.AddScoped<IStudentsQuery, StudentsQuery>();
         services.AddScoped<IPreferencePeriodRepository, PreferencePeriodRepository>();
         services.AddScoped<IPreferenceListRepository, PreferenceListRepository>();
+        services.AddScoped<IHighSchoolsQuery, HighSchoolsQuery>();
+        services.AddScoped<IHighSchoolsRepository, HighSchoolsRepository>();
         return services.AddDbContext<EduAllocateContext>(o => o.UseSqlite(connectionString));
     }
 
