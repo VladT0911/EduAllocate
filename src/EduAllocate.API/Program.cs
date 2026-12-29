@@ -2,7 +2,7 @@ using EduAllocate.API.Data;
 using EduAllocate.API.Endpoints;
 using EduAllocate.Modules.StudentManagement.Domain.Workflows;
 using EduAllocate.Modules.AdmissionConfiguration.Domain;
-
+using EduAllocate.Modules.ParentPortal.Domain;
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddEduAllocateData(
@@ -12,6 +12,7 @@ builder.Services.AddScoped<SaveStudentWorkflow>();
 builder.Services.AddScoped<SetPreferencePeriodWorkflow>();
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
+builder.Services.AddScoped<SavePreferencesWorkflow>();
 
 WebApplication app = builder.Build();
 
@@ -27,4 +28,5 @@ if (app.Environment.IsDevelopment())
 }
 app.MapStudents();
 app.MapPreferencePeriod();
+app.MapPreferences();
 app.Run();

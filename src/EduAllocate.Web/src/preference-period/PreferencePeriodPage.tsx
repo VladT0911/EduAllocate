@@ -11,8 +11,11 @@ interface PreferencePeriod {
 const URL = "/api/preference-period";
 
 // în formular păstrăm "YYYY-MM-DDTHH:mm"
-const toInput = (value: string) => value.slice(0, 16);
-
+const toInput = (value: string) => {
+  const d = new Date(value);
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0, 16);
+};
 export default function PreferencePeriodPage() {
   const [form, setForm] = useState<PreferencePeriod>({ opensAt: "", closesAt: "" });
   const [loading, setLoading] = useState(true);
