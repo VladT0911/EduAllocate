@@ -1,4 +1,7 @@
+using EduAllocate.API.Data.Repositories;
+using EduAllocate.Modules.StudentManagement.Domain.Repositories;
 using Microsoft.EntityFrameworkCore;
+using EduAllocate.API.Data.Queries;
 
 namespace EduAllocate.API.Data;
 
@@ -7,6 +10,8 @@ public static class DataRegistration
     public static IServiceCollection AddEduAllocateData(this IServiceCollection services, string connectionString)
     {
         services.AddSingleton(TimeProvider.System);
+        services.AddScoped<IStudentsRepository, StudentsRepository>();
+        services.AddScoped<IStudentsQuery, StudentsQuery>();
         return services.AddDbContext<EduAllocateContext>(o => o.UseSqlite(connectionString));
     }
 

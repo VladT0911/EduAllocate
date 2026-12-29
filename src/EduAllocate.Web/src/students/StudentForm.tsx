@@ -3,9 +3,16 @@ import type { Student, StudentFormData } from './student'
 
 type StudentFormProps = {
   student: Student | null
+  error: string | null
   onSave: (data: StudentFormData) => void
   onCancel: () => void
 }
+
+const gradeInput = {
+  inputMode: 'decimal',
+  pattern: '10([.,]0{1,2})?|[1-9]([.,][0-9]{1,2})?',
+  title: 'O notă între 1 și 10, cu cel mult două zecimale',
+} as const
 
 function readText(formData: FormData, name: string) {
   return String(formData.get(name)).trim()
@@ -13,10 +20,10 @@ function readText(formData: FormData, name: string) {
 
 function readGrade(formData: FormData, name: string) {
   const text = readText(formData, name)
-  return text === '' ? null : Number(text)
+  return text === '' ? null : Number(text.replace(',', '.'))
 }
 
-function StudentForm({ student, onSave, onCancel }: StudentFormProps) {
+function StudentForm({ student, error, onSave, onCancel }: StudentFormProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -59,17 +66,17 @@ function StudentForm({ student, onSave, onCancel }: StudentFormProps) {
         </label>
         <label>
           Nota la română
-          <input name="romanianGrade" type="number" min="1" max="10" step="0.01" defaultValue={student?.romanianGrade ?? ''} />
+          <input name="romanianGrade" {...gradeInput} defaultValue={student?.romanianGrade ?? ''} />
         </label>
         <label>
           Nota la matematică
-          <input name="mathGrade" type="number" min="1" max="10" step="0.01" defaultValue={student?.mathGrade ?? ''} />
+          <input name="mathGrade" {...gradeInput} defaultValue={student?.mathGrade ?? ''} />
         </label>
         <label>
           Media claselor V-VIII
-          <input name="middleSchoolAverage" type="number" min="1" max="10" step="0.01" defaultValue={student?.middleSchoolAverage ?? ''} />
+          <input name="middleSchoolAverage" {...gradeInput} defaultValue={student?.middleSchoolAverage ?? ''} />
         </label>
-
+        {error && <p className="error-message" role="alert">{error}</p>}
         <div className="student-form-buttons">
           <button type="button" onClick={onCancel}>Renunță</button>
           <button type="submit" className="primary">Salvează</button>

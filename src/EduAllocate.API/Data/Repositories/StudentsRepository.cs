@@ -1,0 +1,57 @@
+using EduAllocate.Modules.StudentManagement.Domain;
+using EduAllocate.Modules.StudentManagement.Domain.Repositories;
+using EduAllocate.Modules.StudentManagement.Infrastructure.Entities;
+using Microsoft.EntityFrameworkCore;
+
+namespace EduAllocate.API.Data.Repositories;
+
+public sealed class StudentsRepository(EduAllocateContext db) : IStudentsRepository
+{
+  public Task<bool> CnpExistsAsync(Cnp cnp, int? exceptStudentId, CancellationToken ct) =>
+      db.Students.AnyAsync(s => s.Cnp == cnp.Value && s.Id != exceptStudentId, ct);
+
+  public async Task<int> AddAsync(Student student, CancellationToken ct)
+  {
+    StudentEntity row = ToEntity(0, student);
+    db.Students.Add(row);
+    await db.SaveChangesAsync(ct);
+    return row.Id;
+  }
+
+  public async Task<bool> UpdateAsync(int studentId, Student student, CancellationToken ct)
+  {
+    if (!await db.Students.AnyAsync(s => s.Id == studentId, ct))
+      return false;
+
+    db.Students.Update(ToEntity(studentId, student));
+    await db.SaveChangesAsync(ct);
+    return true;
+  }
+
+  private static StudentEntity ToEntity(int id, Student student) => student switch
+  {
+    Student.Incomplete s => new StudentEntity
+    {
+      Id = id,
+      Cnp = s.Cnp.Value,
+      LastName = s.LastName.Value,
+      FirstName = s.FirstName.Value,
+      RomanianGrade = s.RomanianGrade?.Value,
+      MathGrade = s.MathGrade?.Value,
+      MiddleSchoolAverage = s.MiddleSchoolAverage?.Value,
+      AdmissionAverage = s.AdmissionAverage?.Value,
+    },
+    Student.Eligible s => new StudentEntity
+    {
+      Id = id,
+      Cnp = s.Cnp.Value,
+      LastName = s.LastName.Value,
+      FirstName = s.FirstName.Value,
+      RomanianGrade = s.RomanianGrade.Value,
+      MathGrade = s.MathGrade.Value,
+      MiddleSchoolAverage = s.MiddleSchoolAverage.Value,
+      AdmissionAverage = s.AdmissionAverage.Value,
+    },
+    _ => throw new InvalidOperationException("Only a student with checked eligibility can be saved."),
+  };
+}

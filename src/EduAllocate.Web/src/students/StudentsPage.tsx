@@ -1,30 +1,42 @@
-import { useState } from 'react'
-import { buildFakeStudent, fakeStudents } from './fakeStudents'
+import { useEffect, useState } from 'react'
 import type { Student, StudentFormData } from './student'
+import { getStudents, saveStudent } from './studentsApi'
 import StudentCard from './StudentCard'
 import StudentForm from './StudentForm'
 import './StudentsPage.css'
 
 function StudentsPage() {
-  const [students, setStudents] = useState(fakeStudents)
+  const [students, setStudents] = useState<Student[]>([])
+  const [hasLoadError, setHasLoadError] = useState(false)
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editedStudent, setEditedStudent] = useState<Student | null>(null)
+  const [formError, setFormError] = useState<string | null>(null)
+
+  function loadStudents() {
+    getStudents()
+      .then((loadedStudents) => {
+        setStudents(loadedStudents)
+        setHasLoadError(false)
+      })
+      .catch(() => setHasLoadError(true))
+  }
+
+  useEffect(loadStudents, [])
 
   function openForm(student: Student | null) {
     setEditedStudent(student)
+    setFormError(null)
     setIsFormOpen(true)
   }
 
-  function handleSave(data: StudentFormData) {
-    if (editedStudent) {
-      const updatedStudent = buildFakeStudent(editedStudent.id, data)
-      setStudents(students.map((student) =>
-        student.id === updatedStudent.id ? updatedStudent : student))
-    } else {
-      setStudents([...students, buildFakeStudent(students.length + 1, data)])
-    }
+  async function handleSave(data: StudentFormData) {
+    const error = await saveStudent(editedStudent?.id ?? null, data)
+    setFormError(error)
 
-    setIsFormOpen(false)
+    if (error === null) {
+      setIsFormOpen(false)
+      loadStudents()
+    }
   }
 
   return (
@@ -33,6 +45,10 @@ function StudentsPage() {
         <h1>Elevi și note</h1>
         <button type="button" className="primary" onClick={() => openForm(null)}>Adaugă elev</button>
       </div>
+
+      {hasLoadError && (
+        <p className="error-message" role="alert">Elevii nu au putut fi încărcați. Reîncarcă pagina.</p>
+      )}
 
       <ul className="student-list">
         {students.map((student) => (
@@ -43,6 +59,7 @@ function StudentsPage() {
       {isFormOpen && (
         <StudentForm
           student={editedStudent}
+          error={formError}
           onSave={handleSave}
           onCancel={() => setIsFormOpen(false)}
         />
