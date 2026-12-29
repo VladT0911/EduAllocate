@@ -1,8 +1,9 @@
 using EduAllocate.Modules.AdmissionConfiguration.Infrastructure.Entities;
 using EduAllocate.Modules.ParentPortal.Infrastructure.Entities;
+using EduAllocate.Modules.StudentManagement.Domain;
 using EduAllocate.Modules.StudentManagement.Infrastructure.Entities;
 
-namespace EduAllocate.Shared.Infrastructure;
+namespace EduAllocate.API.Data;
 
 public static class TestData
 {
@@ -62,9 +63,11 @@ public static class TestData
         RomanianGrade = romanian,
         MathGrade = math,
         MiddleSchoolAverage = middle,
-        // Truncated, not rounded, to two decimals.
         AdmissionAverage = romanian is null || math is null
             ? null
-            : Math.Truncate((romanian.Value + math.Value) * 50) / 100
+            : Grade.Average(ToGrade(romanian.Value), ToGrade(math.Value)).Value
     };
+
+    private static Grade ToGrade(decimal value) =>
+        Grade.Create(value).Match(grade => grade, error => throw new InvalidOperationException(error.ToMessage()));
 }

@@ -1,27 +1,23 @@
-using EduAllocate.Shared.Infrastructure;
+using EduAllocate.API.Data;
 
-var builder = WebApplication.CreateBuilder(args);
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
-builder.Services.AddOpenApi();
-
-// Spune aplicației că folosim SQLite și unde e fișierul
 builder.Services.AddEduAllocateData(
     builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException("Lipsește DefaultConnection."));
+    ?? throw new InvalidOperationException("Missing DefaultConnection in appsettings.json or user-secrets."));
+builder.Services.AddProblemDetails();
+builder.Services.AddOpenApi();
 
-var app = builder.Build();
+WebApplication app = builder.Build();
 
-// Creează tabelele și adaugă datele de test
 app.InitializeDatabase();
 
+app.UseExceptionHandler();
+app.UseStatusCodePages();
+app.UseHttpsRedirection();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
     app.UseSwaggerUI(o => o.SwaggerEndpoint("/openapi/v1.json", "EduAllocate"));
 }
-
-app.UseHttpsRedirection();
-app.UseAuthorization();
-app.MapControllers();
 app.Run();

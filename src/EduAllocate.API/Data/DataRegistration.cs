@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace EduAllocate.Shared.Infrastructure;
+namespace EduAllocate.API.Data;
 
 public static class DataRegistration
 {
