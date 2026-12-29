@@ -1,20 +1,19 @@
-namespace AdmissionConfiguration.Domain;
+using System.Diagnostics;
 
-public class SchoolClass
+namespace EduAllocate.Modules.AdmissionConfiguration.Domain;
+
+public abstract record SchoolClass
 {
-  private int _capacity;
+    private SchoolClass() { }
 
-  public int Id { get; set; }
-  public int SpecializationId { get; set; }
-  public required string Name { get; set; }
+    public sealed record Unvalidated(string? Name, int Capacity) : SchoolClass;
+    public sealed record Validated(InstitutionName Name, Capacity Capacity) : SchoolClass;
 
-  public required int Capacity
-  {
-    get => _capacity;
-    set
-    {
-      ArgumentOutOfRangeException.ThrowIfNegativeOrZero(value);
-      _capacity = value;
-    }
-  }
+    public TResult Match<TResult>(Func<Unvalidated, TResult> unvalidated, Func<Validated, TResult> validated) =>
+        this switch
+        {
+            Unvalidated c => unvalidated(c),
+            Validated c => validated(c),
+            _ => throw new UnreachableException(),
+        };
 }

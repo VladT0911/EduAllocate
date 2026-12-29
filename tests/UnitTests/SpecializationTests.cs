@@ -1,24 +1,22 @@
-using AdmissionConfiguration.Domain;
+using EduAllocate.Modules.AdmissionConfiguration.Domain;
 
 namespace UnitTests;
 
 public class SpecializationTests
 {
-  [Fact]
-  public void AvailableSeats_IsSumOfClassCapacities()
-  {
-    var specialization = new Specialization { Name = "Mate-Info" };
-    specialization.SchoolClasses.Add(new SchoolClass { Name = "9A", Capacity = 28 });
-    specialization.SchoolClasses.Add(new SchoolClass { Name = "9B", Capacity = 26 });
+    private static SchoolClass.Validated Class(string name, int capacity) =>
+        new SchoolClass.Unvalidated(name, capacity)
+            .Validate()
+            .Match(valid => valid, _ => throw new InvalidOperationException());
 
-    Assert.Equal(54, specialization.AvailableSeats);
-  }
+    private static Specialization Build(params SchoolClass.Validated[] classes) =>
+        InstitutionName.Create("Mate-Info")
+            .Match(name => new Specialization(name, classes), _ => throw new InvalidOperationException());
 
-  [Fact]
-  public void AvailableSeats_IsZero_WhenThereAreNoClasses()
-  {
-    var specialization = new Specialization { Name = "Mate-Info" };
+    [Fact]
+    public void AvailableSeats_TwoClasses_IsSumOfCapacities() =>
+        Assert.Equal(54, Build(Class("9A", 28), Class("9B", 26)).AvailableSeats);
 
-    Assert.Equal(0, specialization.AvailableSeats);
-  }
+    [Fact]
+    public void AvailableSeats_NoClasses_IsZero() => Assert.Equal(0, Build().AvailableSeats);
 }

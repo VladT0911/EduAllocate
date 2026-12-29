@@ -1,7 +1,3 @@
-namespace AdmissionConfiguration.Domain;
+namespace EduAllocate.Modules.AdmissionConfiguration.Domain;
 
-public class HighSchool
-{
-  public int Id { get; set; }
-  public required string Name { get; set; }
-}
+public sealed record HighSchool(InstitutionName Name);
