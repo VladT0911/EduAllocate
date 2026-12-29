@@ -1,0 +1,35 @@
+using EduAllocate.Modules.AdmissionConfiguration.Domain;
+using Microsoft.AspNetCore.Http.HttpResults;
+
+namespace EduAllocate.API.Endpoints;
+
+public sealed record PreferencePeriodDto(DateTimeOffset? OpensAt, DateTimeOffset? ClosesAt);
+
+public static class PreferencePeriodEndpoints
+{
+    public static void MapPreferencePeriod(this IEndpointRouteBuilder app)
+    {
+        var group = app.MapGroup("/api/preference-period").WithTags("Preference period");
+        group.MapGet("/", GetAsync);
+        group.MapPut("/", SetAsync);
+    }
+
+    private static async Task<Results<Ok<PreferencePeriodDto>, NotFound>> GetAsync(
+        IPreferencePeriodRepository repository, CancellationToken ct)
+    {
+        var window = await repository.GetAsync(ct);
+        return window is null
+            ? TypedResults.NotFound()
+            : TypedResults.Ok(new PreferencePeriodDto(window.OpensAt, window.ClosesAt));
+    }
+
+    private static async Task<Results<Ok<PreferencePeriodDto>, ValidationProblem>> SetAsync(
+        PreferencePeriodDto input, SetPreferencePeriodWorkflow workflow, CancellationToken ct)
+    {
+        var result = await workflow.ExecuteAsync(new(input.OpensAt, input.ClosesAt), ct);
+        return result.Match<Results<Ok<PreferencePeriodDto>, ValidationProblem>>(
+            saved => TypedResults.Ok(new PreferencePeriodDto(saved.OpensAt, saved.ClosesAt)),
+            error => TypedResults.ValidationProblem(
+                new Dictionary<string, string[]> { ["period"] = [error.ToMessage()] }));
+    }
+}
