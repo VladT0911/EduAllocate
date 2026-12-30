@@ -26,7 +26,7 @@ public sealed class PreferenceListRepository(EduAllocateContext db) : IPreferenc
     {
         var student = await db.Students.AsNoTracking()
             .SingleOrDefaultAsync(s => s.Id == studentId, ct);
-        return student is null ? null : student.RomanianGrade is not null && student.MathGrade is not null;
+            return student is null ? null : student.RomanianGrade is not null && student.MathGrade is not null && student.MiddleSchoolAverage is not null;
     }
 
     public async Task<bool> SpecializationsExistAsync(IReadOnlyList<int> ids, CancellationToken ct) =>

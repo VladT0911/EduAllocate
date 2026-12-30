@@ -23,7 +23,7 @@ public sealed class AllocationRunner(EduAllocateContext db, TimeProvider clock)
             return;
 
         var students = await db.Students.AsNoTracking()
-            .Where(s => s.RomanianGrade != null && s.MathGrade != null)
+            .Where(s => s.RomanianGrade != null && s.MathGrade != null && s.MiddleSchoolAverage != null)
             .ToListAsync(ct);
 
         var choices = (await (

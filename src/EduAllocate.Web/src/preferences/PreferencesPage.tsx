@@ -63,8 +63,7 @@ function PreferenceList({ student, options }: { student: Student; options: Optio
   const [error, setError] = useState('')
 
   const url = `/api/preferences/${student.id}`
-  const hasGrades = student.romanianGrade !== null && student.mathGrade !== null
-
+  const hasGrades = student.romanianGrade !== null && student.mathGrade !== null && student.middleSchoolAverage !== null
   useEffect(() => {
     getJson<{ specializationIds: number[]; version: number; isSubmitted: boolean }>(url)
       .then((list) => {
