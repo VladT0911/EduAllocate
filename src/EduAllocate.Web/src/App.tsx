@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import PreferencePeriodPage from './preference-period/PreferencePeriodPage'
 import PreferencesPage from './preferences/PreferencesPage'
+import AllocationPage from './allocation/AllocationPage'
 import StudentsPage from './students/StudentsPage'
 import HighSchoolsPage from './high-schools/HighSchoolsPage'
 
@@ -9,6 +10,7 @@ const pages = [
   { name: 'Licee', Content: HighSchoolsPage },
   { name: 'Perioada', Content: PreferencePeriodPage },
   { name: 'Opțiuni', Content: PreferencesPage },
+  { name: 'Alocare', Content: AllocationPage },
 ]
 
 function App() {
