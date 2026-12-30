@@ -1,0 +1,141 @@
+.high-schools-page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 32px;
+}
+
+.high-school-list,
+.school-classes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.high-school-list {
+  display: grid;
+  gap: 16px;
+}
+
+.high-school {
+  padding: 20px 24px;
+  border-radius: 28px;
+  background: var(--surface);
+}
+
+.high-school summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.high-school summary::-webkit-details-marker {
+  display: none;
+}
+
+.high-school summary::before {
+  content: "▸";
+  font-size: 24px;
+  color: var(--accent);
+}
+
+.high-school details[open] summary::before {
+  content: "▾";
+}
+
+.high-school summary:focus-visible {
+  outline: 3px solid var(--highlight);
+  outline-offset: 2px;
+}
+
+.high-school-name {
+  flex: 1 1 180px;
+}
+
+.high-school-name p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.specialization {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: var(--page);
+}
+
+.specialization-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.specialization-title h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.specialization-title .seats {
+  margin-right: auto;
+}
+
+.seats {
+  padding: 2px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--yes);
+  background: var(--accent-soft);
+}
+
+.school-classes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.school-class {
+  display: flex;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.school-class button {
+  padding: 8px 12px;
+  border-radius: 14px;
+  color: var(--ink);
+  background: transparent;
+}
+
+.school-class button:hover {
+  background: var(--accent-soft);
+}
+
+.school-class span {
+  margin: 0 8px;
+  font-weight: 400;
+}
+
+.add {
+  padding: 6px 18px;
+  border: 2px dashed var(--line);
+  background: transparent;
+}
+
+.high-school details > .add {
+  margin-top: 16px;
+}
+
+.danger {
+  color: var(--no);
+  background: var(--no-soft);
+}
+
+.danger:hover {
+  color: #ffffff;
+  background: var(--no);
+}

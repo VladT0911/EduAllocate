@@ -82,11 +82,37 @@ input:focus-visible {
 }
 
 .app-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
   margin: 16px 16px 0;
-  padding: 20px 32px;
+  padding: 16px 32px;
   border-radius: 24px;
   font-size: 20px;
   font-weight: 800;
   color: #ffffff;
   background: var(--accent);
+}
+
+.app-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.app-header nav button {
+  padding: 8px 18px;
+  font-size: 16px;
+  color: #ffffff;
+  background: transparent;
+}
+
+.app-header nav button:hover {
+  background: var(--accent-hover);
+}
+
+.app-header nav button[aria-current="page"] {
+  background: var(--accent-hover);
 }
