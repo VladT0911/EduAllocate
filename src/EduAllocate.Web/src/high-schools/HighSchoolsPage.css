@@ -129,3 +129,13 @@
 .high-school details > .add {
   margin-top: 16px;
 }
+
+.danger {
+  color: var(--no);
+  background: var(--no-soft);
+}
+
+.danger:hover {
+  color: #ffffff;
+  background: var(--no);
+}
