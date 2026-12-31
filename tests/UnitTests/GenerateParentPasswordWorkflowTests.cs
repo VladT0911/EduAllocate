@@ -23,8 +23,18 @@ public class GenerateParentPasswordWorkflowTests
     Assert.Null(await GenerateAsync(99));
   }
 
+  [Fact]
+  public async Task ExecuteAsync_Administrator_GeneratesSchoolPassword()
+  {
+    GeneratedPassword? generated = await new GenerateSchoolPasswordWorkflow(_repository)
+        .ExecuteAsync(1, TestContext.Current.CancellationToken);
+
+    Assert.Equal("scoala1", generated?.Username);
+    Assert.True(_repository.SavedHash?.Matches(generated!.Password));
+  }
+
   private Task<GeneratedPassword?> GenerateAsync(int studentId) =>
-      new GenerateParentPasswordWorkflow(_repository).ExecuteAsync(studentId, TestContext.Current.CancellationToken);
+      new GenerateParentPasswordWorkflow(_repository).ExecuteAsync(studentId, 1, TestContext.Current.CancellationToken);
 
   private sealed class FakeAccountsRepository : IAccountsRepository
   {
@@ -32,13 +42,19 @@ public class GenerateParentPasswordWorkflowTests
 
     public Task<Account?> FindAsync(string username, CancellationToken ct) => throw new NotSupportedException();
 
-    public Task<string?> SaveParentPasswordAsync(int studentId, PasswordHash passwordHash, CancellationToken ct)
+    public Task<string?> SaveParentPasswordAsync(int studentId, int middleSchoolId, PasswordHash passwordHash, CancellationToken ct)
     {
       if (studentId != 1)
         return Task.FromResult<string?>(null);
 
       SavedHash = passwordHash;
       return Task.FromResult<string?>("5000000000011");
+    }
+
+    public Task<string?> SaveSchoolPasswordAsync(int middleSchoolId, PasswordHash passwordHash, CancellationToken ct)
+    {
+      SavedHash = passwordHash;
+      return Task.FromResult<string?>($"scoala{middleSchoolId}");
     }
   }
 }
