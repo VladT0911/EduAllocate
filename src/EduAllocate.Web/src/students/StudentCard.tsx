@@ -3,6 +3,7 @@ import type { Student } from './student'
 type StudentCardProps = {
   student: Student
   onEdit: () => void
+  onGeneratePassword: () => void
 }
 
 type GradeProps = {
@@ -27,7 +28,7 @@ function Grade({ label, value }: GradeProps) {
   )
 }
 
-function StudentCard({ student, onEdit }: StudentCardProps) {
+function StudentCard({ student, onEdit, onGeneratePassword }: StudentCardProps) {
   return (
     <li className="student-card">
       <span className="avatar" aria-hidden="true">
@@ -48,7 +49,10 @@ function StudentCard({ student, onEdit }: StudentCardProps) {
         <Grade label="Admitere" value={student.admissionAverage} />
       </dl>
 
-      <button type="button" onClick={onEdit}>Modifică</button>
+      <div className="student-actions">
+        <button type="button" onClick={onEdit}>Modifică</button>
+        <button type="button" onClick={onGeneratePassword}>Generează parola</button>
+      </div>
     </li>
   )
 }

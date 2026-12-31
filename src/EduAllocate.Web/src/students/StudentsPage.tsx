@@ -3,6 +3,7 @@ import type { Student, StudentFormData } from './student'
 import { getStudents, saveStudent } from './studentsApi'
 import StudentCard from './StudentCard'
 import StudentForm from './StudentForm'
+import PasswordDialog from './PasswordDialog'
 import './StudentsPage.css'
 
 function StudentsPage() {
@@ -11,6 +12,7 @@ function StudentsPage() {
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editedStudent, setEditedStudent] = useState<Student | null>(null)
   const [formError, setFormError] = useState<string | null>(null)
+  const [passwordStudent, setPasswordStudent] = useState<Student | null>(null)
 
   function loadStudents() {
     getStudents()
@@ -52,7 +54,12 @@ function StudentsPage() {
 
       <ul className="student-list">
         {students.map((student) => (
-          <StudentCard key={student.id} student={student} onEdit={() => openForm(student)} />
+          <StudentCard
+            key={student.id}
+            student={student}
+            onEdit={() => openForm(student)}
+            onGeneratePassword={() => setPasswordStudent(student)}
+          />
         ))}
       </ul>
 
@@ -63,6 +70,10 @@ function StudentsPage() {
           onSave={handleSave}
           onCancel={() => setIsFormOpen(false)}
         />
+      )}
+
+      {passwordStudent && (
+        <PasswordDialog student={passwordStudent} onClose={() => setPasswordStudent(null)} />
       )}
     </main>
   )
