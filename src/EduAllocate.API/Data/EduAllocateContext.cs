@@ -10,6 +10,7 @@ namespace EduAllocate.API.Data;
 
 public sealed class EduAllocateContext(DbContextOptions<EduAllocateContext> options) : DbContext(options)
 {
+    public DbSet<MiddleSchoolEntity> MiddleSchools => Set<MiddleSchoolEntity>();
     public DbSet<StudentEntity> Students => Set<StudentEntity>();
     public DbSet<HighSchoolEntity> HighSchools => Set<HighSchoolEntity>();
     public DbSet<SpecializationEntity> Specializations => Set<SpecializationEntity>();
@@ -40,6 +41,17 @@ public sealed class EduAllocateContext(DbContextOptions<EduAllocateContext> opti
             });
             e.HasIndex(x => x.Cnp).IsUnique().HasDatabaseName("UQ_Students_Cnp");
         });
+
+        model.Entity<MiddleSchoolEntity>(e =>
+        {
+            e.ToTable("MiddleSchools");
+            e.Property(x => x.Name).HasMaxLength(100);
+            e.HasIndex(x => x.Name).IsUnique().HasDatabaseName("UQ_MiddleSchools_Name");
+        });
+
+        model.Entity<StudentEntity>()
+            .HasOne<MiddleSchoolEntity>().WithMany().HasForeignKey(x => x.MiddleSchoolId)
+            .OnDelete(DeleteBehavior.Cascade).HasConstraintName("FK_Students_MiddleSchoolId");
 
         model.Entity<HighSchoolEntity>().ToTable("HighSchools");
 
@@ -89,7 +101,10 @@ public sealed class EduAllocateContext(DbContextOptions<EduAllocateContext> opti
             e.Property(x => x.Role).HasConversion<string>();
             e.HasIndex(x => x.Username).IsUnique().HasDatabaseName("UQ_Accounts_Username");
             e.HasIndex(x => x.StudentId).IsUnique().HasDatabaseName("UQ_Accounts_StudentId");
-            e.HasOne<StudentEntity>().WithOne().HasForeignKey<AccountEntity>(x => x.StudentId).HasConstraintName("FK_Accounts_StudentId");
+            e.HasOne<StudentEntity>().WithOne().HasForeignKey<AccountEntity>(x => x.StudentId).OnDelete(DeleteBehavior.Cascade).HasConstraintName("FK_Accounts_StudentId");
+            e.HasIndex(x => x.MiddleSchoolId).IsUnique().HasDatabaseName("UQ_Accounts_MiddleSchoolId");
+            e.HasOne<MiddleSchoolEntity>().WithOne().HasForeignKey<AccountEntity>(x => x.MiddleSchoolId)
+                .OnDelete(DeleteBehavior.Cascade).HasConstraintName("FK_Accounts_MiddleSchoolId");
         });
 
         model.Entity<AllocationRunEntity>().ToTable("AllocationRuns");
@@ -124,6 +139,6 @@ public sealed class EduAllocateContext(DbContextOptions<EduAllocateContext> opti
         model.Entity<HighSchoolEntity>().Property(x => x.Name).HasMaxLength(100);
         model.Entity<SpecializationEntity>().Property(x => x.Name).HasMaxLength(100);
         model.Entity<SchoolClassEntity>().Property(x => x.Name).HasMaxLength(100);
-        model.Entity<AccountEntity>().Property(x => x.Username).HasMaxLength(13);
+        model.Entity<AccountEntity>().Property(x => x.Username).HasMaxLength(50);
     }
 }

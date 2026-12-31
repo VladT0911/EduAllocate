@@ -2,7 +2,7 @@ namespace EduAllocate.API.Data.Queries;
 
 public interface IStudentsQuery
 {
-  Task<IReadOnlyList<StudentRow>> GetAllAsync(CancellationToken ct);
+  Task<IReadOnlyList<StudentRow>> GetAllAsync(int? middleSchoolId, CancellationToken ct);
 }
 
 public sealed record StudentRow(
