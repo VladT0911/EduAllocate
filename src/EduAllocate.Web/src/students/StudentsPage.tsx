@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import type { Student, StudentFormData } from './student'
-import { getStudents, saveStudent } from './studentsApi'
+import { generatePassword, getStudents, saveStudent } from './studentsApi'
 import StudentCard from './StudentCard'
 import StudentForm from './StudentForm'
 import PasswordDialog from './PasswordDialog'
 import './StudentsPage.css'
 
 function StudentsPage() {
-  const [students, setStudents] = useState<Student[]>([])
+  const [students, setStudents] = useState<Student[] | null>(null)
   const [hasLoadError, setHasLoadError] = useState(false)
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editedStudent, setEditedStudent] = useState<Student | null>(null)
@@ -52,8 +52,10 @@ function StudentsPage() {
         <p className="error-message" role="alert">Elevii nu au putut fi încărcați. Reîncarcă pagina.</p>
       )}
 
+      {students?.length === 0 && <p>Nu există încă niciun elev. Apasă „Adaugă elev”.</p>}
+
       <ul className="student-list">
-        {students.map((student) => (
+        {students?.map((student) => (
           <StudentCard
             key={student.id}
             student={student}
@@ -73,7 +75,12 @@ function StudentsPage() {
       )}
 
       {passwordStudent && (
-        <PasswordDialog student={passwordStudent} onClose={() => setPasswordStudent(null)} />
+        <PasswordDialog
+          title="Parola părintelui"
+          message={`Se generează o parolă nouă pentru părintele elevului ${passwordStudent.lastName} ${passwordStudent.firstName}.`}
+          onGenerate={() => generatePassword(passwordStudent.id)}
+          onClose={() => setPasswordStudent(null)}
+        />
       )}
     </main>
   )

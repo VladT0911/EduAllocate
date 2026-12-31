@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import type { Student } from './student'
-import { generatePassword, type GeneratedPassword } from './studentsApi'
+import type { GeneratedPassword } from './studentsApi'
 
 type PasswordDialogProps = {
-  student: Student
+  title: string
+  message: string
+  onGenerate: () => Promise<GeneratedPassword>
   onClose: () => void
 }
 
-function PasswordDialog({ student, onClose }: PasswordDialogProps) {
+function PasswordDialog({ title, message, onGenerate, onClose }: PasswordDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [generated, setGenerated] = useState<GeneratedPassword | null>(null)
   const [hasError, setHasError] = useState(false)
@@ -25,7 +26,7 @@ function PasswordDialog({ student, onClose }: PasswordDialogProps) {
     setHasError(false)
 
     try {
-      setGenerated(await generatePassword(student.id))
+      setGenerated(await onGenerate())
     } catch {
       setHasError(true)
     }
@@ -35,7 +36,7 @@ function PasswordDialog({ student, onClose }: PasswordDialogProps) {
 
   return (
     <dialog ref={dialogRef} className="student-form" onCancel={onClose}>
-      <h2>Parola părintelui</h2>
+      <h2>{title}</h2>
 
       {generated ? (
         <>
@@ -52,10 +53,7 @@ function PasswordDialog({ student, onClose }: PasswordDialogProps) {
         </>
       ) : (
         <>
-          <p>
-            Se generează o parolă nouă pentru părintele elevului {student.lastName} {student.firstName}.
-            Dacă are deja una, cea veche nu va mai funcționa.
-          </p>
+          <p>{message} Dacă are deja una, cea veche nu va mai funcționa.</p>
           {hasError && (
             <p className="error-message" role="alert">Parola nu a putut fi generată. Încearcă din nou.</p>
           )}
