@@ -49,10 +49,27 @@ public class AllocationTests
     }
 
     [Fact]
-    public void Form_FillsClassesInOrder_OverflowGoesToLast()
+    public void Form_FillsClassesInZigzag()
+    {
+        var result = ClassFormation.Form([10, 11, 12, 13], [new(1, 2), new(2, 2)]);
+
+        Assert.Equal([1, 2, 2, 1], result.Select(p => p.SchoolClassId));
+    }
+
+    [Fact]
+    public void Form_SkipsFullClass()
+    {
+        var result = ClassFormation.Form([.. Enumerable.Range(1, 46)], [new(1, 28), new(2, 20)]);
+
+        Assert.Equal(26, result.Count(p => p.SchoolClassId == 1));
+        Assert.Equal(20, result.Count(p => p.SchoolClassId == 2));
+    }
+
+    [Fact]
+    public void Form_OverflowGoesToLast()
     {
         var result = ClassFormation.Form([10, 11, 12, 13], [new(1, 2), new(2, 1)]);
 
-        Assert.Equal([1, 1, 2, 2], result.Select(p => p.SchoolClassId));
+        Assert.Equal([1, 2, 1, 2], result.Select(p => p.SchoolClassId));
     }
 }
