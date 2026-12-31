@@ -6,6 +6,7 @@ import StudentsPage from './students/StudentsPage'
 import HighSchoolsPage from './high-schools/HighSchoolsPage'
 import LoginPage from './login/LoginPage'
 import { getCurrentUser, logout, type CurrentUser } from './login/loginApi'
+import HighSchoolSeatsPage from './high-schools/HighSchoolSeatsPage'
 
 const pagesByRole = {
   Administrator: [
@@ -16,6 +17,7 @@ const pagesByRole = {
   ],
   Parent: [
     { name: 'Opțiuni', Content: PreferencesPage },
+    { name: 'Licee', Content: HighSchoolSeatsPage },
   ],
 }
 
