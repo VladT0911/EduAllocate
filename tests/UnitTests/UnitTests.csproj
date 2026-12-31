@@ -21,6 +21,7 @@
     <ProjectReference Include="..\..\src\Modules\ClassManagement\ClassManagement.csproj" />
     <ProjectReference Include="..\..\src\Modules\StudentManagement\StudentManagement.csproj" />
     <ProjectReference Include="..\..\src\Modules\AdmissionConfiguration\AdmissionConfiguration.csproj" />
+    <ProjectReference Include="..\..\src\Modules\IdentityAccess\IdentityAccess.csproj" />
   </ItemGroup>
 
 </Project>

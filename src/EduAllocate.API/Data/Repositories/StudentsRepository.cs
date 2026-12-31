@@ -2,6 +2,7 @@ using EduAllocate.Modules.StudentManagement.Domain;
 using EduAllocate.Modules.StudentManagement.Domain.Repositories;
 using EduAllocate.Modules.StudentManagement.Infrastructure.Entities;
 using Microsoft.EntityFrameworkCore;
+using EduAllocate.Modules.IdentityAccess.Infrastructure.Entities;
 
 namespace EduAllocate.API.Data.Repositories;
 
@@ -23,7 +24,12 @@ public sealed class StudentsRepository(EduAllocateContext db) : IStudentsReposit
     if (!await db.Students.AnyAsync(s => s.Id == studentId, ct))
       return false;
 
-    db.Students.Update(ToEntity(studentId, student));
+    StudentEntity row = ToEntity(studentId, student);
+    db.Students.Update(row);
+
+    AccountEntity? account = await db.Accounts.FirstOrDefaultAsync(a => a.StudentId == studentId, ct);
+    if (account is not null)
+      account.Username = row.Cnp;
     await db.SaveChangesAsync(ct);
     return true;
   }
