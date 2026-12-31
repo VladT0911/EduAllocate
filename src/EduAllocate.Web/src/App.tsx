@@ -11,10 +11,12 @@ import ResultPage from './result/ResultPage'
 
 const pagesByRole = {
   Administrator: [
-    { name: 'Elevi', Content: StudentsPage },
     { name: 'Licee', Content: HighSchoolsPage },
     { name: 'Perioada', Content: PreferencePeriodPage },
     { name: 'Alocare', Content: AllocationPage },
+  ],
+  MiddleSchoolAdministrator: [
+    { name: 'Elevi', Content: StudentsPage },
   ],
   Parent: [
     { name: 'Opțiuni', Content: PreferencesPage },

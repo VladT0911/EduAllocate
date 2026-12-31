@@ -7,7 +7,7 @@ import HighSchoolCard from './HighSchoolCard'
 import './HighSchoolsPage.css'
 
 function HighSchoolsPage() {
-  const [highSchools, setHighSchools] = useState<HighSchool[]>([])
+  const [highSchools, setHighSchools] = useState<HighSchool[] | null>(null)
   const [hasLoadError, setHasLoadError] = useState(false)
   const [formTarget, setFormTarget] = useState<FormTarget | null>(null)
   const [formError, setFormError] = useState<string | null>(null)
@@ -72,8 +72,10 @@ function HighSchoolsPage() {
         <p className="error-message" role="alert">Liceele nu au putut fi încărcate. Reîncarcă pagina.</p>
       )}
 
+      {highSchools?.length === 0 && <p>Nu există încă niciun liceu. Apasă „Adaugă liceu”.</p>}
+
       <ul className="high-school-list">
-        {highSchools.map((highSchool) => (
+        {highSchools?.map((highSchool) => (
           <HighSchoolCard
             key={highSchool.id}
             highSchool={highSchool}

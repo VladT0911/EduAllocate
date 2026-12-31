@@ -1,4 +1,4 @@
-export type Role = 'Administrator' | 'Parent'
+export type Role = 'Administrator' | 'MiddleSchoolAdministrator' | 'Parent'
 
 export type CurrentUser = {
   username: string
