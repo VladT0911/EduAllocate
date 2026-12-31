@@ -4,6 +4,7 @@ namespace EduAllocate.Modules.StudentManagement.Infrastructure.Entities;
 public sealed class StudentEntity
 {
     public int Id { get; set; }
+    public int MiddleSchoolId { get; set; }
     public required string Cnp { get; set; }
     public required string LastName { get; set; }
     public required string FirstName { get; set; }

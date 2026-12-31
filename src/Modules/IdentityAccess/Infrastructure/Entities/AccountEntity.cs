@@ -9,4 +9,5 @@ public sealed class AccountEntity
     public required string PasswordHash { get; set; }
     public Role Role { get; set; }
     public int? StudentId { get; set; }
+    public int? MiddleSchoolId { get; set; }
 }
