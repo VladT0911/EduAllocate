@@ -4,6 +4,7 @@ import PreferencesPage from './preferences/PreferencesPage'
 import AllocationPage from './allocation/AllocationPage'
 import StudentsPage from './students/StudentsPage'
 import HighSchoolsPage from './high-schools/HighSchoolsPage'
+import MiddleSchoolsPage from './middle-schools/MiddleSchoolsPage'
 import LoginPage from './login/LoginPage'
 import { getCurrentUser, logout, type CurrentUser } from './login/loginApi'
 import HighSchoolSeatsPage from './high-schools/HighSchoolSeatsPage'
@@ -12,6 +13,7 @@ import ResultPage from './result/ResultPage'
 const pagesByRole = {
   Administrator: [
     { name: 'Licee', Content: HighSchoolsPage },
+    { name: 'Gimnazii', Content: MiddleSchoolsPage },
     { name: 'Perioada', Content: PreferencePeriodPage },
     { name: 'Alocare', Content: AllocationPage },
   ],
