@@ -14,7 +14,8 @@ public static class SchoolClassesEndpoints
   public static void MapSchoolClasses(this IEndpointRouteBuilder app)
   {
     RouteGroupBuilder schoolClasses = app.MapGroup("/api/specializations/{specializationId:int}/classes")
-        .WithTags("School classes");
+        .WithTags("School classes")
+        .RequireAuthorization(Policies.AdministratorOnly);
 
     schoolClasses.MapPost("/", AddAsync).WithName("AddSchoolClass").WithSummary("Adds a class.");
     schoolClasses.MapPut("/{id:int}", UpdateAsync).WithName("UpdateSchoolClass").WithSummary("Updates a class.");

@@ -48,7 +48,7 @@ public static class AuthenticationEndpoints
         ];
 
     if (account.StudentId is int studentId)
-      claims.Add(new Claim("StudentId", studentId.ToString()));
+      claims.Add(new Claim(SchoolClaims.StudentId, studentId.ToString()));
 
     if (account.MiddleSchoolId is int middleSchoolId)
       claims.Add(new Claim(SchoolClaims.MiddleSchoolId, middleSchoolId.ToString()));

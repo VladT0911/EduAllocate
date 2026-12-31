@@ -16,7 +16,8 @@ public static class StudentsEndpoints
   {
     RouteGroupBuilder students = app.MapGroup("/api/students").WithTags("Students");
 
-    students.MapGet("/", GetAllAsync).WithName("GetStudents").WithSummary("Lists students; a school administrator sees only their own.");
+    students.MapGet("/", GetAllAsync).WithName("GetStudents").WithSummary("Lists students; a school administrator sees only their own, a parent only their child.")
+        .RequireAuthorization();
     students.MapPost("/", AddAsync).WithName("AddStudent").WithSummary("Adds a student.")
         .RequireAuthorization(SchoolOnly);
     students.MapPut("/{id:int}", UpdateAsync).WithName("UpdateStudent").WithSummary("Updates a student.")
@@ -24,8 +25,14 @@ public static class StudentsEndpoints
   }
 
   private static async Task<Ok<IReadOnlyList<StudentRow>>> GetAllAsync(
-      ClaimsPrincipal user, IStudentsQuery query, CancellationToken ct) =>
-      TypedResults.Ok(await query.GetAllAsync(user.GetMiddleSchoolId(), ct));
+      ClaimsPrincipal user, IStudentsQuery query, CancellationToken ct)
+  {
+    IReadOnlyList<StudentRow> students = await query.GetAllAsync(user.GetMiddleSchoolId(), ct);
+    if (user.IsInRole(nameof(Role.Parent)))
+      students = [.. students.Where(s => s.Id == user.GetStudentId())];
+
+    return TypedResults.Ok(students);
+  }
 
   private static Task<Results<Ok<StudentSavedEvent>, NotFound, ValidationProblem>> AddAsync(
       InputStudent input, ClaimsPrincipal user, SaveStudentWorkflow workflow, CancellationToken ct) =>

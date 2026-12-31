@@ -10,9 +10,10 @@ public static class PreferencePeriodEndpoints
 {
     public static void MapPreferencePeriod(this IEndpointRouteBuilder app)
     {
-        var group = app.MapGroup("/api/preference-period").WithTags("Preference period");
+        var group = app.MapGroup("/api/preference-period").WithTags("Preference period")
+            .RequireAuthorization();
         group.MapGet("/", GetAsync);
-        group.MapPut("/", SetAsync);
+        group.MapPut("/", SetAsync).RequireAuthorization(Policies.AdministratorOnly);
     }
 
     private static async Task<Results<Ok<PreferencePeriodDto>, NotFound>> GetAsync(
