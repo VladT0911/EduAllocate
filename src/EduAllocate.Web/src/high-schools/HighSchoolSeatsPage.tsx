@@ -4,7 +4,7 @@ import { getHighSchools } from './highSchoolsApi'
 import './HighSchoolsPage.css'
 
 function HighSchoolSeatsPage() {
-  const [highSchools, setHighSchools] = useState<HighSchool[]>([])
+  const [highSchools, setHighSchools] = useState<HighSchool[] | null>(null)
   const [hasLoadError, setHasLoadError] = useState(false)
 
   useEffect(() => {
@@ -23,8 +23,10 @@ function HighSchoolSeatsPage() {
         <p className="error-message" role="alert">Liceele nu au putut fi încărcate. Reîncarcă pagina.</p>
       )}
 
+      {highSchools?.length === 0 && <p>Nu există încă niciun liceu.</p>}
+
       <ul className="high-school-list">
-        {highSchools.map((highSchool) => (
+        {highSchools?.map((highSchool) => (
           <li key={highSchool.id} className="high-school">
             <h2>{highSchool.name}</h2>
 
