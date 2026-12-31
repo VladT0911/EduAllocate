@@ -1,20 +1,60 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import PreferencePeriodPage from './preference-period/PreferencePeriodPage'
 import PreferencesPage from './preferences/PreferencesPage'
 import AllocationPage from './allocation/AllocationPage'
 import StudentsPage from './students/StudentsPage'
 import HighSchoolsPage from './high-schools/HighSchoolsPage'
+import LoginPage from './login/LoginPage'
+import { getCurrentUser, logout, type CurrentUser } from './login/loginApi'
 
-const pages = [
-  { name: 'Elevi', Content: StudentsPage },
-  { name: 'Licee', Content: HighSchoolsPage },
-  { name: 'Perioada', Content: PreferencePeriodPage },
-  { name: 'Opțiuni', Content: PreferencesPage },
-  { name: 'Alocare', Content: AllocationPage },
-]
+const pagesByRole = {
+  Administrator: [
+    { name: 'Elevi', Content: StudentsPage },
+    { name: 'Licee', Content: HighSchoolsPage },
+    { name: 'Perioada', Content: PreferencePeriodPage },
+    { name: 'Alocare', Content: AllocationPage },
+  ],
+  Parent: [
+    { name: 'Opțiuni', Content: PreferencesPage },
+  ],
+}
 
 function App() {
+  const [user, setUser] = useState<CurrentUser | null>()
+
+  useEffect(() => {
+    getCurrentUser().then(setUser).catch(() => setUser(null))
+  }, [])
+
+  if (user === undefined) {
+    return <p role="status">Se încarcă…</p>
+  }
+
+  if (user === null) {
+    return <LoginPage onLogin={setUser} />
+  }
+
+  return <Workspace user={user} onLogout={() => setUser(null)} />
+}
+
+type WorkspaceProps = {
+  user: CurrentUser
+  onLogout: () => void
+}
+
+function Workspace({ user, onLogout }: WorkspaceProps) {
+  const pages = pagesByRole[user.role]
   const [currentPage, setCurrentPage] = useState(pages[0])
+  const [error, setError] = useState('')
+
+  async function handleLogout() {
+    try {
+      await logout()
+      onLogout()
+    } catch {
+      setError('Deconectarea nu a reușit. Încearcă din nou.')
+    }
+  }
 
   return (
     <>
@@ -31,8 +71,10 @@ function App() {
               {page.name}
             </button>
           ))}
+          <button type="button" onClick={handleLogout}>Deconectare</button>
         </nav>
       </header>
+      {error && <p className="error-message" role="alert">{error}</p>}
       <currentPage.Content />
     </>
   )
