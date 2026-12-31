@@ -4,6 +4,9 @@ using EduAllocate.Modules.StudentManagement.Domain.Workflows;
 using EduAllocate.Modules.AdmissionConfiguration.Domain;
 using EduAllocate.Modules.ParentPortal.Domain;
 using EduAllocate.Modules.AdmissionConfiguration.Domain.Workflows;
+using EduAllocate.Modules.IdentityAccess.Domain.Workflows;
+using Microsoft.AspNetCore.Authentication.Cookies;
+
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddEduAllocateData(
@@ -11,6 +14,10 @@ builder.Services.AddEduAllocateData(
     ?? throw new InvalidOperationException("Missing DefaultConnection in appsettings.json or user-secrets."));
 builder.Services.AddScoped<SaveStudentWorkflow>();
 builder.Services.AddScoped<SetPreferencePeriodWorkflow>();
+builder.Services.AddScoped<LoginWorkflow>();
+builder.Services.AddScoped<GenerateParentPasswordWorkflow>();
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie();
+builder.Services.AddAuthorization();
 builder.Services.AddScoped<HighSchoolWorkflow>();
 builder.Services.AddScoped<SpecializationWorkflow>();
 builder.Services.AddScoped<SchoolClassWorkflow>();
@@ -27,12 +34,16 @@ app.InitializeDatabase();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 app.UseHttpsRedirection();
+app.UseAuthentication();
+app.UseAuthorization();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
     app.UseSwaggerUI(o => o.SwaggerEndpoint("/openapi/v1.json", "EduAllocate"));
 }
+app.MapAuthentication();
 app.MapStudents();
+app.MapParentPassword();
 app.MapPreferencePeriod();
 app.MapPreferences();
 app.MapAllocation();

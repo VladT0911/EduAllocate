@@ -5,6 +5,7 @@ using EduAllocate.API.Data.Queries;
 using EduAllocate.Modules.AdmissionConfiguration.Domain;
 using EduAllocate.Modules.ParentPortal.Domain;
 using EduAllocate.Modules.AdmissionConfiguration.Domain.Repositories;
+using EduAllocate.Modules.IdentityAccess.Domain.Repositories;
 
 namespace EduAllocate.API.Data;
 
@@ -20,6 +21,7 @@ public static class DataRegistration
         services.AddScoped<IPreferenceListRepository, PreferenceListRepository>();
         services.AddScoped<IHighSchoolsQuery, HighSchoolsQuery>();
         services.AddScoped<IHighSchoolsRepository, HighSchoolsRepository>();
+        services.AddScoped<IAccountsRepository, AccountsRepository>();
         return services.AddDbContext<EduAllocateContext>(o => o.UseSqlite(connectionString));
     }
 
@@ -30,5 +32,6 @@ public static class DataRegistration
         db.Database.EnsureCreated();
         if (app.Environment.IsDevelopment())
             TestData.Seed(db, scope.ServiceProvider.GetRequiredService<TimeProvider>());
+        AdministratorAccount.Create(db, app.Configuration);
     }
 }
