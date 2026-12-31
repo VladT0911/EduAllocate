@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { getStudents } from '../students/studentsApi'
 import type { Student } from '../students/student'
 import './PreferencesPage.css'
 
@@ -12,42 +11,30 @@ async function getJson<T>(url: string): Promise<T> {
   return response.json()
 }
 
-// Temporar: alegem elevul de aici până există autentificarea (N3).
 export default function PreferencesPage() {
-  const [students, setStudents] = useState<Student[]>([])
+  const [student, setStudent] = useState<Student | null>(null)
   const [options, setOptions] = useState<Option[]>([])
-  const [studentId, setStudentId] = useState<number | null>(null)
   const [error, setError] = useState('')
 
   useEffect(() => {
-    Promise.all([getStudents(), getJson<HighSchool[]>('/api/high-schools')])
-      .then(([allStudents, highSchools]) => {
-        setStudents(allStudents)
+    Promise.all([getJson<Student>('/api/students/mine'), getJson<HighSchool[]>('/api/high-schools')])
+      .then(([myStudent, highSchools]) => {
+        setStudent(myStudent)
         setOptions(highSchools.flatMap((h) =>
           h.specializations.map((s) => ({ id: s.id, label: `${h.name}: ${s.name}` }))))
       })
       .catch(() => setError('Datele nu au putut fi încărcate.'))
   }, [])
 
-  const student = students.find((s) => s.id === studentId)
-
   return (
     <main className="preferences-page">
       <h1>Opțiuni de admitere</h1>
       {error && <p className="preferences-error" role="alert">{error}</p>}
 
-      <label className="preferences-row">
-        Elev (temporar)
-        <select value={studentId ?? ''} onChange={(e) => setStudentId(Number(e.target.value) || null)}>
-          <option value="">Alege elevul</option>
-          {students.map((s) => (
-            <option key={s.id} value={s.id}>{s.lastName} {s.firstName}</option>
-          ))}
-        </select>
-      </label>
+      {!student && !error && <p role="status">Se încarcă…</p>}
+      {student && <h2>{student.lastName} {student.firstName}</h2>}
 
-      {/* key: la schimbarea elevului, lista pornește de la zero */}
-      {student && <PreferenceList key={student.id} student={student} options={options} />}
+      {student && <PreferenceList student={student} options={options} />}
     </main>
   )
 }

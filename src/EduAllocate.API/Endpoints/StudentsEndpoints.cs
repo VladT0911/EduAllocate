@@ -16,8 +16,10 @@ public static class StudentsEndpoints
   {
     RouteGroupBuilder students = app.MapGroup("/api/students").WithTags("Students");
 
-    students.MapGet("/", GetAllAsync).WithName("GetStudents").WithSummary("Lists students; a school administrator sees only their own, a parent only their child.")
-        .RequireAuthorization();
+    students.MapGet("/", GetAllAsync).WithName("GetStudents").WithSummary("Lists the students of the signed-in school administrator.")
+        .RequireAuthorization(SchoolOnly);
+    students.MapGet("/mine", GetMineAsync).WithName("GetMyStudent").WithSummary("Returns the signed-in parent's child.")
+        .RequireAuthorization(Policies.ParentOnly);
     students.MapPost("/", AddAsync).WithName("AddStudent").WithSummary("Adds a student.")
         .RequireAuthorization(SchoolOnly);
     students.MapPut("/{id:int}", UpdateAsync).WithName("UpdateStudent").WithSummary("Updates a student.")
@@ -25,13 +27,17 @@ public static class StudentsEndpoints
   }
 
   private static async Task<Ok<IReadOnlyList<StudentRow>>> GetAllAsync(
+      ClaimsPrincipal user, IStudentsQuery query, CancellationToken ct) =>
+      TypedResults.Ok(await query.GetAllAsync(user.GetMiddleSchoolId()!.Value, ct));
+
+  // The student comes only from the signed-in account, never from the request.
+  private static async Task<Results<Ok<StudentRow>, NotFound>> GetMineAsync(
       ClaimsPrincipal user, IStudentsQuery query, CancellationToken ct)
   {
-    IReadOnlyList<StudentRow> students = await query.GetAllAsync(user.GetMiddleSchoolId(), ct);
-    if (user.IsInRole(nameof(Role.Parent)))
-      students = [.. students.Where(s => s.Id == user.GetStudentId())];
+    IReadOnlyList<StudentRow> students = await query.GetAllAsync(null, ct);
+    StudentRow? student = students.FirstOrDefault(s => s.Id == user.GetStudentId());
 
-    return TypedResults.Ok(students);
+    return student is null ? TypedResults.NotFound() : TypedResults.Ok(student);
   }
 
   private static Task<Results<Ok<StudentSavedEvent>, NotFound, ValidationProblem>> AddAsync(
