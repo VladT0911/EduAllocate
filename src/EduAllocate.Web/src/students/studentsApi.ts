@@ -34,3 +34,18 @@ export async function saveStudent(id: number | null, data: StudentFormData): Pro
 
   return 'Elevul nu a putut fi salvat. Încearcă din nou.'
 }
+
+export type GeneratedPassword = {
+  username: string
+  password: string
+}
+
+export async function generatePassword(studentId: number): Promise<GeneratedPassword> {
+  const response = await fetch(`/api/students/${studentId}/password`, { method: 'POST' })
+
+  if (!response.ok) {
+    throw new Error(`Generating the password failed: ${response.status}`)
+  }
+
+  return response.json()
+}

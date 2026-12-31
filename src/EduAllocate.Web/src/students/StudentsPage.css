@@ -151,3 +151,26 @@
   color: var(--no);
   background: var(--no-soft);
 }
+
+.student-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.generated-password {
+  margin: 0;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+}
+
+.generated-password dt {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.generated-password dd {
+  margin: 0 0 8px;
+  font-family: monospace;
+  font-size: 22px;
+}
