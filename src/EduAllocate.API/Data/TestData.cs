@@ -11,6 +11,9 @@ public static class TestData
     {
         if (db.Students.Any() || db.HighSchools.Any()) return;
 
+        db.MiddleSchools.AddRange(
+            new MiddleSchoolEntity { Id = 1, Name = "Gimnaziul de Test 1" },
+            new MiddleSchoolEntity { Id = 2, Name = "Gimnaziul de Test 2" });
         db.HighSchools.AddRange(
             new HighSchoolEntity { Id = 1, Name = "Liceul Teoretic de Test" },
             new HighSchoolEntity { Id = 2, Name = "Colegiul de Test" });
@@ -57,6 +60,7 @@ public static class TestData
     private static StudentEntity Student(int id, string last, string first, decimal? romanian, decimal? math, decimal middle) => new()
     {
         Id = id,
+        MiddleSchoolId = id <= 5 ? 1 : 2,
         Cnp = $"5{id:D12}", // fictitious: month and day are 00
         LastName = last,
         FirstName = first,

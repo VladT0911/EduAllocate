@@ -22,11 +22,11 @@ public sealed class PreferenceListRepository(EduAllocateContext db) : IPreferenc
         return new PreferenceListSnapshot(list.IsSubmitted, list.Version, ids);
     }
 
-    public async Task<bool?> HasBothExamGradesAsync(int studentId, CancellationToken ct)
+    public async Task<bool?> IsEligibleAsync(int studentId, CancellationToken ct)
     {
         var student = await db.Students.AsNoTracking()
             .SingleOrDefaultAsync(s => s.Id == studentId, ct);
-        return student is null ? null : student.RomanianGrade is not null && student.MathGrade is not null;
+            return student is null ? null : student.RomanianGrade is not null && student.MathGrade is not null && student.MiddleSchoolAverage is not null;
     }
 
     public async Task<bool> SpecializationsExistAsync(IReadOnlyList<int> ids, CancellationToken ct) =>

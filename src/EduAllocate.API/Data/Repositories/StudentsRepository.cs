@@ -11,20 +11,22 @@ public sealed class StudentsRepository(EduAllocateContext db) : IStudentsReposit
   public Task<bool> CnpExistsAsync(Cnp cnp, int? exceptStudentId, CancellationToken ct) =>
       db.Students.AnyAsync(s => s.Cnp == cnp.Value && s.Id != exceptStudentId, ct);
 
-  public async Task<int> AddAsync(Student student, CancellationToken ct)
+  public async Task<int> AddAsync(int middleSchoolId, Student student, CancellationToken ct)
   {
     StudentEntity row = ToEntity(0, student);
+    row.MiddleSchoolId = middleSchoolId;
     db.Students.Add(row);
     await db.SaveChangesAsync(ct);
     return row.Id;
   }
 
-  public async Task<bool> UpdateAsync(int studentId, Student student, CancellationToken ct)
+  public async Task<bool> UpdateAsync(int studentId, int middleSchoolId, Student student, CancellationToken ct)
   {
-    if (!await db.Students.AnyAsync(s => s.Id == studentId, ct))
+    if (!await db.Students.AnyAsync(s => s.Id == studentId && s.MiddleSchoolId == middleSchoolId, ct))
       return false;
 
     StudentEntity row = ToEntity(studentId, student);
+    row.MiddleSchoolId = middleSchoolId;
     db.Students.Update(row);
 
     AccountEntity? account = await db.Accounts.FirstOrDefaultAsync(a => a.StudentId == studentId, ct);

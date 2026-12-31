@@ -63,8 +63,7 @@ function PreferenceList({ student, options }: { student: Student; options: Optio
   const [error, setError] = useState('')
 
   const url = `/api/preferences/${student.id}`
-  const hasGrades = student.romanianGrade !== null && student.mathGrade !== null
-
+  const isEligible = student.romanianGrade !== null && student.mathGrade !== null && student.middleSchoolAverage !== null
   useEffect(() => {
     getJson<{ specializationIds: number[]; version: number; isSubmitted: boolean }>(url)
       .then((list) => {
@@ -121,7 +120,7 @@ function PreferenceList({ student, options }: { student: Student; options: Optio
 
   return (
     <section className="preferences-card">
-      {!hasGrades && (
+      {!isEligible && (
         <p className="preferences-error">
           Datele elevului sunt incomplete. Lista poate fi salvată, dar nu transmisă.
         </p>
@@ -170,7 +169,7 @@ function PreferenceList({ student, options }: { student: Student; options: Optio
           ) : (
             <>
               <button disabled={busy} onClick={() => save(false)}>Salvează</button>
-              <button className="primary" disabled={busy || !hasGrades || ids.length === 0} onClick={() => setConfirming(true)}>
+              <button className="primary" disabled={busy || !isEligible || ids.length === 0} onClick={() => setConfirming(true)}>
                 Transmite
               </button>
             </>

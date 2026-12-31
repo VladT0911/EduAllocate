@@ -1,3 +1,3 @@
 namespace EduAllocate.Modules.StudentManagement.Domain.Workflows;
 
-public sealed record SaveStudentCommand(int? StudentId, Student.Unvalidated Student);
+public sealed record SaveStudentCommand(int? StudentId, int MiddleSchoolId, Student.Unvalidated Student);

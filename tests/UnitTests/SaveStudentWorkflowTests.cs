@@ -65,7 +65,7 @@ public class SaveStudentWorkflowTests
     var student = new Student.Unvalidated(cnp, "Popescu", "Ana", romanian, 9.20m, 9.75m);
     var workflow = new SaveStudentWorkflow(_repository);
     var result = await workflow.ExecuteAsync(
-        new SaveStudentCommand(studentId, student), TestContext.Current.CancellationToken);
+        new SaveStudentCommand(studentId, 1, student), TestContext.Current.CancellationToken);
     return result.Match(_ => (SaveStudentError?)null, error => error);
   }
 
@@ -76,14 +76,14 @@ public class SaveStudentWorkflowTests
     public Task<bool> CnpExistsAsync(Cnp cnp, int? exceptStudentId, CancellationToken ct) =>
         Task.FromResult(Students.Any(s => s.Key != exceptStudentId && CnpOf(s.Value) == cnp));
 
-    public Task<int> AddAsync(Student student, CancellationToken ct)
+    public Task<int> AddAsync(int middleSchoolId, Student student, CancellationToken ct)
     {
       int id = Students.Count + 1;
       Students[id] = student;
       return Task.FromResult(id);
     }
 
-    public Task<bool> UpdateAsync(int studentId, Student student, CancellationToken ct)
+    public Task<bool> UpdateAsync(int studentId, int middleSchoolId, Student student, CancellationToken ct)
     {
       if (!Students.ContainsKey(studentId))
         return Task.FromResult(false);

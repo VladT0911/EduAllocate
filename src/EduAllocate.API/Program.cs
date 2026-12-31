@@ -16,6 +16,7 @@ builder.Services.AddScoped<SaveStudentWorkflow>();
 builder.Services.AddScoped<SetPreferencePeriodWorkflow>();
 builder.Services.AddScoped<LoginWorkflow>();
 builder.Services.AddScoped<GenerateParentPasswordWorkflow>();
+builder.Services.AddScoped<GenerateSchoolPasswordWorkflow>();
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie();
 builder.Services.AddAuthorization();
 builder.Services.AddScoped<HighSchoolWorkflow>();
@@ -42,6 +43,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI(o => o.SwaggerEndpoint("/openapi/v1.json", "EduAllocate"));
 }
 app.MapAuthentication();
+app.MapMiddleSchools();
 app.MapStudents();
 app.MapParentPassword();
 app.MapPreferencePeriod();

@@ -35,7 +35,10 @@ public class LoginWorkflowTests
     public Task<Account?> FindAsync(string username, CancellationToken ct) =>
         Task.FromResult(username == _admin.Username ? _admin : null);
 
-    public Task<string?> SaveParentPasswordAsync(int studentId, PasswordHash passwordHash, CancellationToken ct) =>
+    public Task<string?> SaveParentPasswordAsync(int studentId, int middleSchoolId, PasswordHash passwordHash, CancellationToken ct) =>
+        throw new NotSupportedException();
+
+    public Task<string?> SaveSchoolPasswordAsync(int middleSchoolId, PasswordHash passwordHash, CancellationToken ct) =>
         throw new NotSupportedException();
   }
 }
