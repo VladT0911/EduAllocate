@@ -28,7 +28,7 @@ public static class PreferenceEndpoints
         TimeProvider time,
         CancellationToken ct)
     {
-        var hasGrades = await repository.HasBothExamGradesAsync(studentId, ct);
+        var hasGrades = await repository.IsEligibleAsync(studentId, ct);
         if (hasGrades is null)
             return TypedResults.NotFound();
 

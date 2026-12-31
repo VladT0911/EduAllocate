@@ -9,7 +9,7 @@ public interface IPreferenceListRepository
     Task<PreferenceListSnapshot?> GetAsync(int studentId, CancellationToken ct);
 
     /// <summary>Returns null when the student does not exist.</summary>
-    Task<bool?> HasBothExamGradesAsync(int studentId, CancellationToken ct);
+    Task<bool?> IsEligibleAsync(int studentId, CancellationToken ct);
 
     Task<bool> SpecializationsExistAsync(IReadOnlyList<int> ids, CancellationToken ct);
 

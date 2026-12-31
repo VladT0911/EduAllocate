@@ -22,7 +22,7 @@ public sealed class PreferenceListRepository(EduAllocateContext db) : IPreferenc
         return new PreferenceListSnapshot(list.IsSubmitted, list.Version, ids);
     }
 
-    public async Task<bool?> HasBothExamGradesAsync(int studentId, CancellationToken ct)
+    public async Task<bool?> IsEligibleAsync(int studentId, CancellationToken ct)
     {
         var student = await db.Students.AsNoTracking()
             .SingleOrDefaultAsync(s => s.Id == studentId, ct);
