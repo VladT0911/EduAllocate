@@ -10,7 +10,8 @@ public static class SpecializationsEndpoints
   public static void MapSpecializations(this IEndpointRouteBuilder app)
   {
     RouteGroupBuilder specializations = app.MapGroup("/api/high-schools/{highSchoolId:int}/specializations")
-        .WithTags("Specializations");
+        .WithTags("Specializations")
+        .RequireAuthorization(Policies.AdministratorOnly);
 
     specializations.MapPost("/", AddAsync).WithName("AddSpecialization").WithSummary("Adds a specialization.");
     specializations.MapPut("/{id:int}", UpdateAsync).WithName("UpdateSpecialization").WithSummary("Updates a specialization.");

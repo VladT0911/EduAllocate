@@ -14,7 +14,8 @@ public static class AllocationEndpoints
 {
     /// <summary>Read only: the allocation is started by the system, never by a request.</summary>
     public static void MapAllocation(this IEndpointRouteBuilder app) =>
-        app.MapGroup("/api/allocation").WithTags("Allocation").MapGet("/", GetAsync);
+        app.MapGroup("/api/allocation").WithTags("Allocation").MapGet("/", GetAsync)
+            .RequireAuthorization(Policies.AdministratorOnly);
 
     private static async Task<Ok<AllocationDto>> GetAsync(EduAllocateContext db, CancellationToken ct)
     {

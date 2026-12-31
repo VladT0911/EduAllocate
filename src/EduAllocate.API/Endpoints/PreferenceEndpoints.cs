@@ -10,7 +10,14 @@ public static class PreferenceEndpoints
 {
     public static void MapPreferences(this IEndpointRouteBuilder app)
     {
-        var group = app.MapGroup("/api/preferences/{studentId:int}").WithTags("Preferences");
+        var group = app.MapGroup("/api/preferences/{studentId:int}").WithTags("Preferences")
+            .RequireAuthorization(Policies.ParentOnly);
+        // A parent can reach only the list of their own child.
+        group.AddEndpointFilter(async (context, next) =>
+            context.HttpContext.Request.RouteValues["studentId"]?.ToString()
+                == context.HttpContext.User.GetStudentId()?.ToString()
+                ? await next(context)
+                : TypedResults.Forbid());
         group.MapGet("/", GetAsync);
         group.MapPut("/", SaveAsync);
     }

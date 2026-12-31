@@ -10,14 +10,18 @@ public static class HighSchoolsEndpoints
 {
   public static void MapHighSchools(this IEndpointRouteBuilder app)
   {
-    RouteGroupBuilder highSchools = app.MapGroup("/api/high-schools").WithTags("High schools");
+    RouteGroupBuilder highSchools = app.MapGroup("/api/high-schools").WithTags("High schools")
+        .RequireAuthorization();
 
     highSchools.MapGet("/", GetAllAsync).WithName("GetHighSchools")
         .WithSummary("Lists all high schools, with their specializations and classes.");
-    highSchools.MapPost("/", AddAsync).WithName("AddHighSchool").WithSummary("Adds a high school.");
-    highSchools.MapPut("/{id:int}", UpdateAsync).WithName("UpdateHighSchool").WithSummary("Updates a high school.");
+    highSchools.MapPost("/", AddAsync).WithName("AddHighSchool").WithSummary("Adds a high school.")
+        .RequireAuthorization(Policies.AdministratorOnly);
+    highSchools.MapPut("/{id:int}", UpdateAsync).WithName("UpdateHighSchool").WithSummary("Updates a high school.")
+        .RequireAuthorization(Policies.AdministratorOnly);
     highSchools.MapDelete("/{id:int}", DeleteAsync).WithName("DeleteHighSchool")
-        .WithSummary("Deletes a high school, with its specializations and classes.");
+        .WithSummary("Deletes a high school, with its specializations and classes.")
+        .RequireAuthorization(Policies.AdministratorOnly);
   }
 
   private static async Task<Ok<IReadOnlyList<HighSchoolRow>>> GetAllAsync(IHighSchoolsQuery query, CancellationToken ct) =>
